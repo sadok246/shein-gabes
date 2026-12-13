@@ -1,26 +1,173 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 7%;
+    --primary: 0 0% 7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 10% 96%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 40 10% 96%;
+    --muted-foreground: 0 0% 42%;
+    --accent: 40 10% 94%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 66% 42%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89%;
+    --input: 0 0% 87%;
+    --ring: 0 0% 12%;
+    --radius: 0.25rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html[dir="rtl"] body {
+    font-family: var(--font-arabic), Tahoma, sans-serif;
+  }
+
+  html[dir="rtl"] .font-serif {
+    font-family: var(--font-arabic), serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif font-normal tracking-tight;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #111111;
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-medium uppercase tracking-[0.28em] text-ink-muted;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  .hairline {
+    @apply border-t border-ink-line;
+  }
+
+  .btn-primary {
+    @apply inline-flex h-11 items-center justify-center gap-2 bg-ink px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-black disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-outline {
+    @apply inline-flex h-11 items-center justify-center gap-2 border border-ink px-6 text-[11px] font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .input-line {
+    @apply w-full border-0 border-b border-ink-line bg-transparent px-0 py-2.5 text-sm placeholder:text-ink-muted/70 focus-visible:border-ink focus-visible:outline-none;
+  }
+
+  .card-lift {
+    @apply transition-transform duration-500 ease-out;
+  }
+
+  .surface {
+    @apply border border-ink-line bg-white;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .prose-store {
+    @apply text-[15px] leading-7 text-ink-soft;
+  }
+  .prose-store h2 {
+    @apply mb-3 mt-8 text-2xl text-ink;
+  }
+  .prose-store h3 {
+    @apply mb-2 mt-6 text-lg text-ink;
+  }
+  .prose-store p {
+    @apply mb-4;
+  }
+  .prose-store ul {
+    @apply mb-4 list-disc space-y-1 ps-5;
+  }
+  .prose-store a {
+    @apply underline underline-offset-4 hover:text-ink;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .aspect-product {
+    aspect-ratio: 3 / 4;
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .print-full {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
 }
